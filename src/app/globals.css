@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --matrix-green: #00FF41;
+  --matrix-dark: #0A0A0A;
+  --matrix-gray: #1A1A1A;
+}
+
+body {
+  background-color: var(--matrix-dark);
+  color: var(--matrix-green);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+::selection {
+  background-color: var(--matrix-green);
+  color: var(--matrix-dark);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--matrix-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 65, 0.5);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--matrix-green);
+}
+
+/* Matrix Theme Classes */
+.matrix-border {
+  @apply border border-[#00FF41]/30 hover:border-[#00FF41] transition-colors;
+}
+
+.matrix-button {
+  @apply bg-transparent border border-[#00FF41] text-[#00FF41] px-4 py-2 
+         hover:bg-[#00FF41] hover:text-[#0A0A0A] transition-all 
+         active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed 
+         uppercase tracking-widest text-xs font-bold;
+}
+
+.matrix-input {
+  @apply bg-[#1A1A1A] border border-[#00FF41]/30 text-[#00FF41] 
+         px-4 py-2 focus:border-[#00FF41] outline-none transition-all w-full;
+}
+
+.matrix-card {
+  @apply bg-[#1A1A1A]/50 border border-[#00FF41]/20 p-4 md:p-6 backdrop-blur-sm;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  .matrix-button {
+    @apply px-3 py-2 text-[10px];
+  }
+  
+  .matrix-input {
+    @apply px-3 py-2 text-xs;
+  }
+  
+  .matrix-card {
+    @apply p-3;
+  }
+}
+
+/* Animations */
+@keyframes pulse-green {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.8);
+  }
+}
+
+.animate-pulse-green {
+  animation: pulse-green 2s ease-in-out infinite;
+}
